@@ -12,11 +12,11 @@ The project works in three parts which all come together to make the demo a real
 - 0.2 - Build is stable and a placeholder foundation for testing is implemented.
 - 0.3 - User's avatar loads & is mapped to IK chains for VR.
 - 0.4 - Controller & headset tracking positions & orientations respond to mock data.
-- 0.5 - VR Controller inputs are handled and respond to mock data.
-- 0.6 - TrackingBridge can read SteamVR tracking data.
-- 0.7 - TrackingBridge can read SteamVR inputs.
-- 0.8 - TrackingBridge can send packets to the console.
-- 0.9 - Console UDP receiver can decode packets into inputs and tracking info.
+- 0.5 - TrackingBridge can send packets to the console.
+- 0.6 - Console UDP receiver can decode packets into inputs and tracking info.
+- 0.7 - TrackingBridge can read and send SteamVR tracking data.
+- 0.8 - TrackingBridge can read and send SteamVR inputs.
+- 0.9 - VR Controller inputs are handled and respond to mock data.
 - 1.0 - Console demo content is created, bugfixing, QOL features added.
 
 *This timeline of planned features is how I will track versions & progress on this project.*
