@@ -35,7 +35,7 @@ OpenVR SDK (TrackingBridge)
 Bambu Slicer (Headset Files)
 
 # Setup:
-1. Purchase the parts, 3D print the frame, & assemble your own basic HDMI panel VR headset. Details listed in `HeadsetFiles` folder.
+1. Assemble your own basic HDMI panel VR headset. Details listed in `HeadsetFiles` folder.
 1. Download the files in releases (or compile them yourself).
 2. Unzip `X360VR.zip` and sideload the game folder onto a devkit or modded Xbox 360 console.
 3. Connect your Xbox 360 to a PC via Ethernet & to your headset via HDMI.
