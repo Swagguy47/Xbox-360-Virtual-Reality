@@ -2,7 +2,7 @@
 An experimental Xbox 360 game featuring stereoscopic rendering & handling of real time tracking data & inputs from a connected PC, resulting in full 6-degrees-of-freedom Virtual Realty playable on console.
 
 # Architecture:
-The project works in three parts which all work together to make the demo a reality.
+The project works in three parts which all come together to make the demo a reality.
 - A homemade VR headset with a screen panel which accepts HDMI from the console, carrying a Vive Tracker (or any alternative) for tracking data + any standard VR controllers.
 - The TrackingBridge application receives hardware tracking & input data from SteamVR running on a host PC, then sends it to the console via UDP over direct ethernet connection.
 - X360VR is sideloaded onto a devkit or modded console and receives the tracking & input data from the bridge, then implements it in a full 6DoF + motion controller demo game which is rendered as a split stereoscopic picture onto the connected headset display.
