@@ -38,7 +38,7 @@ Bambu Slicer (Headset Files)
 1. Purchase the parts, 3D print the frame, & assemble your own basic HDMI panel VR headset. Details listed in `HeadsetFiles` folder.
 1. Download the files in releases (or compile them yourself).
 2. Unzip `X360VR.zip` and sideload the game folder onto a devkit or modded Xbox 360 console.
-3. Connect your Xbox 360 to your PC via Ethernet & to your headset via HDMI.
+3. Connect your Xbox 360 to a PC via Ethernet & to your headset via HDMI.
 4. Launch SteamVR and ensure your controllers & headset-mounted tracker are all turned on & detected.
 5. Unzip & run `TrackingBridge.zip` while SteamVR is running.
 6. Launch the demo (`X360VR.xex`) on your console and put on the headset.
