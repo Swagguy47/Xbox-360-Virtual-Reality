@@ -42,3 +42,6 @@ Bambu Slicer (Headset Files)
 4. Launch SteamVR and ensure your controllers & headset-mounted tracker are all turned on & detected.
 5. Unzip & run `TrackingBridge.zip` while SteamVR is running.
 6. Launch the demo (`X360VR.xex`) on your console and put on the headset.
+
+# 🚫 No AI 🚫
+This project was planned and developed by a human. I do not permit AI usage on this project for any future commits or training. Any submitted code will be scanned before approval.
