@@ -10,7 +10,7 @@ The project works in three parts which all come together to make the demo a real
 # Planned Milestones:
 - 0.1 - Tools and pipeline are set up & a playable console build has been tested.
 - 0.2 - Build is stable and a placeholder foundation for testing is implemented.
-- 0.3 - User's avatar loads & is mapped to IK chains for VR.
+- 0.3 - Stereoscopic rendering & lens correction run well on console and can be calibrated.
 - 0.4 - Controller & headset tracking positions & orientations respond to mock data.
 - 0.5 - TrackingBridge can send packets to the console.
 - 0.6 - Console UDP receiver can decode packets into inputs and tracking info.
