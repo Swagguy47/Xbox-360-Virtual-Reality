@@ -16,33 +16,19 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float airAcceleration = 1.0f;
     [SerializeField] float friction = 6.0f;
     [SerializeField] float jumpSpeed = 8.0f;
+	[SerializeField] float rampAngle = 45;
 
     float realMaxSpeed, realMoveSpeed, realAirAccel; //  current speed being the actual movespeed post-speed mults
     Vector2 rotation;
     Vector3 playerVelocity;
     //  ---------------------------------
 
-    //CharacterController controller => GetComponent<CharacterController>();
 	Rigidbody controller;
-    //PlayerInput input => GetComponent<PlayerInput>();
-
-    //  values that'll be multiplied to top move speed 
-    //  mostly for slowing player w/ support for multiple slowing sources
-    //Dictionary<string, float> speedMults = new(); 
-    
-    //  if rotationOverride > 0 rotation input is ignored
-    //  basic multi source support, ++ when freezing and -- when unfreezing
-    //List<string> rotationOverride = new();
 
 	[SerializeField] bool grounded;
 
     float jumpBuffer = 0;
 	float jumpTime = 0;
-    //  jumpReset for knowing if jump key released in air so boost can initiate
-    //bool jumpReset, boosting;
-
-    //  save info
-    //string rotationKey = "pla_rotation", velocityKey = "pla_velocity";
 
     private void OnEnable()
     {
@@ -60,9 +46,6 @@ public class PlayerMovement : MonoBehaviour
     #region Movement Setup
     private void Update()
     {
-		//	TODO: REIMPLIMENT CUSTOM GROUNDED CHECK
-        //grounded = controller.isGrounded;
-
 		//  Ground slope
 		RaycastHit hitInfo;
 
@@ -114,22 +97,11 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             AirMovement(wishdir, hitInfo);
-
-            //  Boost setup
-            /*if (!jumpReset & !input.actions["Jump"].IsPressed())
-                jumpReset = true;
-
-            if (input.actions["Jump"].IsPressed() & jumpReset & realBoostFuel != 0 & boostCool <= 0)
-                boosting = true;*/
         }
-
-        //AirBoost(boosting);
 
         //  Gravity
         var steep = IsSteep(hitInfo);
         playerVelocity += (steep ? SteepAdustedVelocity(hitInfo) : Physics.gravity * Time.deltaTime);
-
-        //playerVelocity.y += Physics.gravity.y * Time.deltaTime;
 
 		controller.AddForce(playerVelocity * Time.deltaTime, ForceMode.VelocityChange);
 		var gravity = controller.velocity.y;
@@ -137,49 +109,6 @@ public class PlayerMovement : MonoBehaviour
 		var combinedVel = new Vector3(clampedVel.x, gravity, clampedVel.z);
 		controller.velocity = combinedVel;
     }
-
-    /*void AirBoost(bool boosting)
-    {
-        if (boosting) {
-            //  Decel
-            if (playerVelocity.y < -1)
-                playerVelocity.y += (15f * Time.deltaTime);
-
-            playerVelocity.y += (boostSpeed * Time.deltaTime);
-            realBoostFuel -= Time.deltaTime;
-
-            //  Air accel
-            realAirAccel = airAcceleration * 3.5f;
-        }
-        else {
-            //  Fuel regen
-            realBoostFuel += Time.deltaTime / 1.75f;
-            realAirAccel = airAcceleration;
-        }
-
-        realBoostFuel = Mathf.Clamp(realBoostFuel, 0, boostFuel);
-
-        //  Cooldown
-        if (realBoostFuel == 0) {
-            jumpReset = false;
-            boostCool = 1f;
-        }
-
-        if (boostCool > 0)
-            boostCool -= Time.deltaTime;
-
-        //Debug.Log($"realBoostFuel: {realBoostFuel} boostCool: {boostCool}");
-    }*/
-
-    /*private void AdjustHeight(float height)
-    {
-        float center = height / 2;
-
-        controller.height = Mathf.LerpUnclamped(controller.height, height, 5 * Time.deltaTime);
-        controller.center = Vector3.LerpUnclamped(controller.center, new Vector3(0, center, 0), 5 * Time.deltaTime);
-
-        cam.transform.localPosition = new Vector3(0, controller.height / 1.16676f, 0);
-    }*/
 
 
     Vector3 MovementInput()
@@ -218,9 +147,6 @@ public class PlayerMovement : MonoBehaviour
 			grounded = false;
 			jumpTime = 0.15f;
         }
-            
-        /*else if (steep)
-            playerVelocity.y = -1.0f;   //  Ground stick*/
     }
 
     private void AirMovement(Vector3 wishDir, RaycastHit hitInfo)
@@ -291,7 +217,7 @@ public class PlayerMovement : MonoBehaviour
         var normal = hitInfo.normal;
         float angle = Vector3.Angle(Vector3.up, normal);
 
-        return angle > 45;
+		return angle > rampAngle;
     }
 
     public void PlayerRotation()
@@ -309,42 +235,13 @@ public class PlayerMovement : MonoBehaviour
         //  Horizontal look
         rotation.y += rotAxis.x * rotSpeed * 3;
         transform.localEulerAngles = Vector3.up * rotation.y;
-
-        //  TODO: this rotation axis does not scale properly on lower fps
-        //transform.Rotate(Vector3.up, rotAxis.x * (rotSpeed * 3));
     }
-
-    //  prevents velocity buildup against surfaces
-	/*private void OnCollisionEnter(Collision hit)
-    {
-        var wallVel = Vector3.Dot(playerVelocity, hit.normal);
-
-        if (wallVel < 0)
-            playerVelocity -= hit.normal * wallVel;
-    }*/
+		
     #endregion
 
     #region Helper Functions
     //  ---------------------------------
     //  helper functions
-    /*public void SetSpeedMultiplier(string key, float value)
-    {
-        if (speedMults.ContainsKey(key)) {
-            speedMults[key] = value;
-            return;
-        }
-        speedMults.Add(key, value);
-
-        UpdateSpeed();
-    }
-
-    public void SetSpeedMultiplier(string key)
-    {
-        if (speedMults.ContainsKey(key))
-            speedMults.Remove(key);
-
-        UpdateSpeed();
-    }*/
 
     void UpdateSpeed()
     {
@@ -353,26 +250,9 @@ public class PlayerMovement : MonoBehaviour
         realMoveSpeed = moveSpeed;
         realMaxSpeed = maxSpeed;
 
-        //foreach (var val in speedMults.Values)
-        //    multiplier *= val;
-
         realMoveSpeed *= multiplier;
         realMaxSpeed *= multiplier;
     }
-
-    /*public void SetRotationOverride(string key, bool val)
-    {
-        if (val) {
-            rotationOverride.Add(key);
-            return;
-        }
-
-        if (rotationOverride.Contains(key))
-            rotationOverride.Remove(key);
-
-        if(rotationOverride.Count == 0)
-            ResetCamOffset();
-    }*/
 
     public void ResetCamOffset()
     {
@@ -380,23 +260,6 @@ public class PlayerMovement : MonoBehaviour
         rotation.y = transform.localEulerAngles.y;
     }
 
-    public string DebugInfo()
-    {
-        var info = "playerVelocity: " + playerVelocity.magnitude;
-        info += "\nmoveSpeed: " + realMoveSpeed;
-        info += "\nmaxSpeed: " + realMaxSpeed;
-        info += "\nacceleration: " + acceleration;
-        info += "\nairAcceleration: " + realAirAccel;
-        info += "\n\nOVERRIDES:\n" + new string('-', 10);
-        /*foreach (var moveOverride in speedMults)
-            info += "\n(MOV) : " + moveOverride.Key + " | " + moveOverride.Value;
-        info += "\n";
-        foreach (var rotOverride in rotationOverride)
-            info += "\n(ROT) : " + rotOverride;*/
-        info += "\n" + new string('-', 10);
-
-        return info;
-    }
     //  ---------------------------------
     #endregion
 }
