@@ -1,89 +1,61 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
-public class AvatarKinectMapping : MonoBehaviour
+public class AvatarLoader : MonoBehaviour
 {
-    // Avatar materials
+    /*
+	// Avatar materials
     public Material m_bodyOpaque;
     public Material m_bodyTransparent;
     public Material m_bodyShinyOpaque;
     public Material m_bodyShinyTransparent;
     public Material m_headOpaque;
 
-#if UNITY_XBOX360
+	#if UNITY_XBOX360
 
     // Avatar model
     private X360AvatarModel m_model;
-    private X360AvatarMapper m_mapper;
+	private X360AvatarAnimation m_anim;
+	private X360AvatarAnimCursor m_cursor;
 	private X360AvatarPose m_pose;
-    private int m_state;
-    //Kinect stream and texture it returns
-    private KinectImageStream stream;
-    private Texture streamTexture;
-    private uint activePlayer;
+	
     private MeshFilter m_meshFilter;
-    private SkinnedMeshRenderer m_skinned;
-		
-    public void Start()
+	private SkinnedMeshRenderer m_skinned;
+	
+	private int m_state = 0;
+
+	AvatarRigMap rigMap;
+
+    void Start()
     {
-        KinectCore.Start(KinectSyncMode.Lazy);
-        m_state = 0;
+		Debug.Log ("AvatarExample-Start");
+		rigMap = GetComponent<AvatarRigMap>();
+
+		Debug.Log ("RigMap Created");
         // Request an avatar at start
         try
         {
-            X360Avatars.RequestRandomAvatar(X360AvatarBodyType.All, OnAvatarLoaded);
-			m_pose = new X360AvatarPose();
+	        X360Avatars.RequestRandomAvatar(X360AvatarBodyType.All, OnAvatarLoaded);
+			//X360Avatars.RequestLocalUserAvatar(0, OnAvatarLoaded);//User must be signed in
+			Debug.Log("AvatarRequested");
         }
         catch (Exception e)
         {
             Debug.LogError(e.Message); // Avatar system not initialized?
         }
+		
+		// Request an animation
+		//m_anim = X360AvatarAnimation.LoadStock(X360AvatarStockAnim.GenericCelebrate);
+		
+		// Create the necessary objects
+		m_pose = new X360AvatarPose();
+		Debug.Log("Creating Mesh");
+        m_meshFilter = gameObject.AddComponent(typeof(MeshFilter)) as MeshFilter;		
+		m_skinned = gameObject.AddComponent(typeof(SkinnedMeshRenderer)) as SkinnedMeshRenderer;
 
-        m_meshFilter = gameObject.AddComponent<MeshFilter>();
-        m_skinned = gameObject.AddComponent<SkinnedMeshRenderer>();
+		Debug.Log ("AvatarExample-Fin");
     }
-
-    void UpdateKinect()
-    {
-        switch (m_state)
-        {
-            case 0:
-                {
-                    if (KinectCore.IsInitialized())
-                    {
-                        KinectIdentity.SetPaused(true);
-                        stream = KinectImageStream.Create(KinectImageStreamType.Color);
-                        m_state++;
-                    }
-                }
-                break;
-            case 1:
-                {
-                    if (KinectIdentity.IsPaused())
-                        m_state++;
-                }
-                break;
-            case 2:
-                {
-                    if (stream != null)
-                        streamTexture = stream.GetTexture();
-
-                    for (uint i = 0; i < KinectSkeleton.LimitMaxSkeletons; ++i)
-                    {
-                        KinectSkeletonData skeleton = KinectSkeleton.GetSkeletonData(i);
-                        if (skeleton.trackingState == KinectSkeletonTrackingState.Tracked)
-                            activePlayer = skeleton.trackingId;
-                    }
-                }
-                break;
-        }
-    }
-
-    public void Update()
-	{
-        UpdateKinect();		
-		UpdateAvatar();
-	}
 
     void SetMaterialProperties(X360AvatarModel model, int batch, Material mat)
     {
@@ -143,7 +115,7 @@ public class AvatarKinectMapping : MonoBehaviour
                     case X360AvatarShaderParamUsage.PixelConstantColorRimLight:
                         mat.SetVector("ColorRimLight", param.Data.Float4);
                         break;
-                }
+                };
             }
             else if (param.Type == X360AvatarShaderParamType.VertexConstant)
             {
@@ -215,7 +187,7 @@ public class AvatarKinectMapping : MonoBehaviour
                             throw new Exception("Incorrect texture UV index for TextureEyeShadow.");
                         mat.SetTexture("EyeShadowTex", model.getTexture(param.Data.TextureIndex, 0));
                         break;
-                }
+                };
             } // type
         } // for
     }
@@ -243,52 +215,73 @@ public class AvatarKinectMapping : MonoBehaviour
                 break;
             default:
                 throw new Exception("Unknown type.");
-        }
+        };
 
         return mat;
     }
+	*/
 
-    void OnAvatarLoaded(X360AvatarModel model, IntPtr avatarAssets)
-    {
-        if (model == null) 
-            return;
-
-        m_model = model;
-        m_mapper = X360AvatarMapper.Create(model);
-        m_mapper.SetKinectTrackingID(activePlayer);
-
-        // Setup materials
-        Material[] materials = new Material[model.batchCount];
-        for (int bi = 0; bi < model.batchCount; ++bi)
-        {
-            X360AvatarBatchShaderType shaderType = model.getBatchShaderType(bi);
-            Material mat = CreateAvatarMaterialForShaderType(shaderType);
-            SetMaterialProperties(model, bi, mat);
-            materials[bi] = mat;
-        }
-
-        m_meshFilter.mesh = model.mesh;
-        m_skinned.sharedMesh = model.mesh;
-        m_skinned.materials = materials;
-
-        // Initial update
-        UpdateAvatar();
-    }
-	
-	void UpdateAvatar()
+    /*void Update()
 	{
-	    if (m_model == null || m_skinned == null || streamTexture == null) 
-            return;
-	    m_mapper.SetKinectTrackingID(activePlayer);
-	    m_mapper.Blend(m_pose);
-	    m_model.ApplyToRenderer(m_skinned, m_pose);
-	}
-
-    public void OnGUI()
+		switch (m_state)
+		{
+			// Wait for model and animation to load up
+			case 0:
+			{
+				if (m_model != null && m_anim.GetStatus() == X360AvatarLoadStatus.Ok)
+					m_state = 1;
+				break;
+			}
+			// Initialize cursor
+			case 1:
+			{
+				m_cursor = new X360AvatarAnimCursor(m_anim, 1.0f, X360AvatarAnimPlayMode.Loop);
+				m_state = 2;
+				break;
+			}
+			// Update cursor
+			// Blend cursor into pose
+			// Apply pose to the renderer
+			case 2:
+			{
+				m_cursor.Update(Time.deltaTime);
+				m_cursor.Blend(m_pose, 1.0f);
+				m_model.ApplyToRenderer(m_skinned, m_pose);
+				break;
+			}
+		};
+	}*/
+	/*
+	void OnAvatarLoaded(X360AvatarModel model, IntPtr avatarAssets)
     {
-        if (streamTexture != null)
-            GUI.DrawTexture(new Rect(25, 265, 320, -240), streamTexture);
-    }
-#endif
+		Debug.Log ("AvatarExample-OnAvatarLoaded");
+        if (model != null)
+        {
+            m_model = model;
 
+			//var Nui = model.createNuiMapper();
+			//model.ApplyToRenderer ();
+
+			// Setup materials
+            Material[] materials = new Material[model.batchCount];
+            for (int bi = 0; bi < model.batchCount; ++bi)
+            {
+                X360AvatarBatchShaderType shaderType = model.getBatchShaderType(bi);
+                Material mat = CreateAvatarMaterialForShaderType(shaderType);
+                SetMaterialProperties(model, bi, mat);
+                materials[bi] = mat;
+            }
+
+            m_meshFilter.mesh = model.mesh;
+			m_skinned.sharedMesh = model.mesh;
+            m_skinned.materials = materials;
+
+			Debug.Log("Avatar bone count: " + m_skinned.bones.Length);
+
+			//rigMap.FetchRig();
+        }
+    }
+
+#endif
+	*/
 }

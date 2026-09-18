@@ -4,13 +4,12 @@ using UnityEngine.UI;
 
 public class FPSCounter : MonoBehaviour {
 
+	//	Don't convert this to GUI so I can attach it to a controller later :)
 	TextMesh text;
 
 	const int sampleSize = 25;
 	float[] samples = new float[sampleSize];
 	int sampleIndex = 0;
-
-	float avgFps = 0;
 
 	// Use this for initialization
 	void Start () {
@@ -29,20 +28,9 @@ public class FPSCounter : MonoBehaviour {
 	}
 
 	void UpdateCounter(){
-		float sum = 0;
-		var count = 0;
+		var fps = Mathf.RoundToInt (1f / Time.unscaledDeltaTime);
 
-		for (int i = 0; i < samples.Length; i++) {
-			if (samples [i] > 0) {
-				sum += samples [i];
-				count++;
-			}
-
-			avgFps = count > 0 ? sum / count : 0f;
-			var fps = Mathf.RoundToInt (1f / Time.unscaledDeltaTime);
-
-			text.text = "FPS: " + fps;
-			text.text += "\nAvg: " + (((Time.unscaledDeltaTime * 1000f) * 10000000) / 10000000) + "ms";
-		}
+		text.text = "FPS: " + fps;
+		text.text += "\nAvg: " + (Mathf.Round((Time.unscaledDeltaTime * 1000f)* 100f) / 100f) + "ms";
 	}
 }

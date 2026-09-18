@@ -4,13 +4,14 @@ using UnityEngine.UI;
 
 public class DebugConsole : MonoBehaviour {
 
-	TextMesh label;
-
 	string[] logs = {"", "", "", "", ""};
+	string combinedLogs = "";
+
+	Rect rect = new Rect(0, 0, 1000, 1080);
+	Color logColor = Color.white;
 
 	void Awake()
 	{
-		label = GetComponent<TextMesh>();
 		Application.logMessageReceived += ParseUnityLog;
 	}
 
@@ -19,9 +20,6 @@ public class DebugConsole : MonoBehaviour {
 
 	void ParseUnityLog(string condition, string stackTrace, LogType type)
 	{
-		/*foreach (Transform child in transform)
-			Destroy (child.gameObject);*/
-		//Text label = (Text)GameObject.Instantiate (log, transform);
 		if (logs [0].Contains (condition))
 			logs [0] = ">" + condition + " [multiple]";
 		else {
@@ -32,15 +30,23 @@ public class DebugConsole : MonoBehaviour {
 			logs[0] = condition;
 		}
 
-		label.color = GetLogColor(type);
-		label.text = "";
+		logColor = GetLogColor(type);
+
+		combinedLogs = "";
 		for(int i = 0; i < logs.Length; i++) {
 			if (i == 0)
-				label.text = ">";
+				combinedLogs = ">";
 			else if(logs[i] != string.Empty)
-				label.text += "\n>";
-			label.text += logs[i];
+				combinedLogs += "\n>";
+			combinedLogs += logs[i];
 		}
+	}
+
+	void OnGUI(){
+		GUI.color = logColor;
+		GUI.skin.label.fontSize = 30;
+		GUI.skin.label.fontStyle = FontStyle.Bold;
+		GUI.Label(rect, combinedLogs);
 	}
 
 	public static Color GetLogColor(LogType type)

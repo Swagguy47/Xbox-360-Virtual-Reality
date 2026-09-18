@@ -5,13 +5,13 @@ public class AvatarMapTest : MonoBehaviour {
 
 	AvatarRigMap avatar;
 
-	WaitForSeconds wait = new WaitForSeconds(0.5f);
+	//WaitForSeconds wait = new WaitForSeconds(0.5f);
 
 	// Use this for initialization
 	void Start () {
 		avatar = GetComponent<AvatarRigMap>();
 		#if UNITY_EDITOR
-		//avatar.FetchRig ();
+		avatar.FetchRig ();
 		#endif
 	}
 
