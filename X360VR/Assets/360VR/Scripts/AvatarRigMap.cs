@@ -5,13 +5,11 @@ using System.Collections.Generic;
 public class AvatarRigMap : MonoBehaviour {
 
 	public bool mapped;
-	public List<Transform> bones = new List<Transform>();
-
+	//public List<Transform> bones = new List<Transform>();
+	Dictionary<string, Transform> bones = new Dictionary<string, Transform>();
 	public AvatarRig rig;
 
 	[HideInInspector] public int incriment = 0;
-
-	WaitForSeconds wait = new WaitForSeconds(1);
 
 	#region structs
 	[System.Serializable]
@@ -54,7 +52,7 @@ public class AvatarRigMap : MonoBehaviour {
 		//	force all meshes to UpdateWhenOffscreen to prevent flickering
 		SetupMeshes();
 		Debug.Log ("AvatarRigMap-SetupMeshes");
-		GetBones (bones, transform.GetChild(0));
+		GetBones (transform.GetChild(0));
 		Debug.Log("found all bones!");
 
 		rig = new AvatarRig();
@@ -69,6 +67,9 @@ public class AvatarRigMap : MonoBehaviour {
 
 		rig.leftLeg = MapLeg("LF");
 		rig.rightLeg = MapLeg("RT");
+
+		bones.Clear();
+		bones = null;
 
 		mapped = true;
 		Debug.Log ("avatar mapped!");
@@ -86,7 +87,7 @@ public class AvatarRigMap : MonoBehaviour {
 			}
 		case(1) : {
 				Debug.Log ("AvatarRigMap-GetBones()");
-				GetBones (bones, transform.GetChild(0));
+				GetBones (transform.GetChild(0));
 				break;
 			}
 		case(2) : {
@@ -119,6 +120,8 @@ public class AvatarRigMap : MonoBehaviour {
 			}
 		case(7) : {
 				Debug.Log ("Mapping complete! mapped=true");
+				bones.Clear();
+				bones = null;
 				mapped = true;
 				break;
 			}
@@ -140,19 +143,46 @@ public class AvatarRigMap : MonoBehaviour {
 		}
 	}
 
-	void GetBones(List<Transform> bones, Transform root){
+	/*void GetBones(Transform root){
 		foreach (Transform child in root) {
-			bones.Add (child);
-			GetBones (bones, child);
+			bones.Add (child.name, child);
+			if(child.childCount > 0)
+				GetBones (child);
+		}
+	}*/
+
+	void GetBones(Transform root){
+		for (int i = 0; i < root.childCount; i++) {
+			var child = root.GetChild(i);
+
+			bones.Add(child.name, child);
+			if(child.childCount > 0)
+				GetBones (child);
 		}
 	}
 
 	Transform FindBone(string name){
-		foreach (Transform bone in bones)
+		/*foreach (Transform bone in bones)
 			if (bone.name.Contains(name + "__Skeleton"))
 				return bone;
-		return null;
+		return null;*/
+		return bones[name + "__Skeleton"];
 	}
+
+	//	Hopefully prevents crashes
+	/*Transform FindBone(string name, Transform root = null)
+	{
+		if (root == null)
+			root = transform.GetChild(0);
+		for (int i = 0; i < root.childCount; i++) {
+			var bone = root.GetChild(i);
+			if (bone.name.Contains (name + "__Skeleton"))
+				return bone;
+			else if (bone.childCount > 0)
+				return FindBone(name, bone);
+		}
+		return null;
+	}*/
 
 	Fingers MapHand(string side){
 		var hand = new Fingers();

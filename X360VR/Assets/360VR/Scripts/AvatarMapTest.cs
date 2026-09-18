@@ -11,7 +11,7 @@ public class AvatarMapTest : MonoBehaviour {
 	void Start () {
 		avatar = GetComponent<AvatarRigMap>();
 		#if UNITY_EDITOR
-		avatar.FetchRig ();
+		//avatar.FetchRig ();
 		#endif
 	}
 

@@ -48,7 +48,7 @@ public class AvatarLoader : MonoBehaviour
 		//m_anim = X360AvatarAnimation.LoadStock(X360AvatarStockAnim.GenericCelebrate);
 		
 		// Create the necessary objects
-		//m_pose = new X360AvatarPose();
+		m_pose = new X360AvatarPose();
 		Debug.Log("Creating Mesh");
         m_meshFilter = gameObject.AddComponent(typeof(MeshFilter)) as MeshFilter;		
 		m_skinned = gameObject.AddComponent(typeof(SkinnedMeshRenderer)) as SkinnedMeshRenderer;
@@ -252,10 +252,13 @@ public class AvatarLoader : MonoBehaviour
 	
 	void OnAvatarLoaded(X360AvatarModel model, IntPtr avatarAssets)
     {
-		Debug.Log ("AvatarExample-OnAvatarLoaded1");
+		Debug.Log ("AvatarExample-OnAvatarLoaded");
         if (model != null)
         {
             m_model = model;
+
+			//var Nui = model.createNuiMapper();
+			//model.ApplyToRenderer ();
 
 			// Setup materials
             Material[] materials = new Material[model.batchCount];
@@ -271,10 +274,9 @@ public class AvatarLoader : MonoBehaviour
 			m_skinned.sharedMesh = model.mesh;
             m_skinned.materials = materials;
 
-			Debug.Log ("AvatarExample-OnAvatarLoadedNearFinal");
+			Debug.Log("Avatar bone count: " + m_skinned.bones.Length);
 
-			rigMap.FetchRig();
-			Debug.Log ("AvatarExample-OnAvatarLoadedFIN");
+			//rigMap.FetchRig();
         }
     }
 

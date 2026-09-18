@@ -1,0 +1,168 @@
+fileFormatVersion: 2
+guid: 3d486f2513e64204093973b9a70d5600
+timeCreated: 1789696604
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: DistantMatte_01
+    100002: DistantMatte_02
+    100004: DistantMatte_03
+    100006: DistantMatte_04
+    100008: DistantMatte_05
+    100010: DistantMatte_06
+    100012: DistantMatte_07
+    100014: DistantMatte_08
+    100016: FountainWater
+    100018: House_Exterior
+    100020: House_Interior
+    100022: Ocean
+    100024: Props_Exterior
+    100026: Props_Interior
+    100028: Terrain_Distance
+    100030: Terrain_Yard
+    100032: Tree_ Tall
+    100034: //RootNode
+    100036: Vase
+    100038: Village
+    400000: DistantMatte_01
+    400002: DistantMatte_02
+    400004: DistantMatte_03
+    400006: DistantMatte_04
+    400008: DistantMatte_05
+    400010: DistantMatte_06
+    400012: DistantMatte_07
+    400014: DistantMatte_08
+    400016: FountainWater
+    400018: House_Exterior
+    400020: House_Interior
+    400022: Ocean
+    400024: Props_Exterior
+    400026: Props_Interior
+    400028: Terrain_Distance
+    400030: Terrain_Yard
+    400032: Tree_ Tall
+    400034: //RootNode
+    400036: Vase
+    400038: Village
+    2300000: DistantMatte_01
+    2300002: DistantMatte_02
+    2300004: DistantMatte_03
+    2300006: DistantMatte_04
+    2300008: DistantMatte_05
+    2300010: DistantMatte_06
+    2300012: DistantMatte_07
+    2300014: DistantMatte_08
+    2300016: FountainWater
+    2300018: House_Exterior
+    2300020: House_Interior
+    2300022: Ocean
+    2300024: Props_Exterior
+    2300026: Props_Interior
+    2300028: Terrain_Distance
+    2300030: Terrain_Yard
+    2300032: Tree_ Tall
+    2300034: Vase
+    2300036: Village
+    3300000: DistantMatte_01
+    3300002: DistantMatte_02
+    3300004: DistantMatte_03
+    3300006: DistantMatte_04
+    3300008: DistantMatte_05
+    3300010: DistantMatte_06
+    3300012: DistantMatte_07
+    3300014: DistantMatte_08
+    3300016: FountainWater
+    3300018: House_Exterior
+    3300020: House_Interior
+    3300022: Ocean
+    3300024: Props_Exterior
+    3300026: Props_Interior
+    3300028: Terrain_Distance
+    3300030: Terrain_Yard
+    3300032: Tree_ Tall
+    3300034: Vase
+    3300036: Village
+    4300000: House_Exterior
+    4300002: Tree_ Tall
+    4300004: Terrain_Distance
+    4300006: House_Interior
+    4300008: Props_Interior
+    4300010: Props_Exterior
+    4300012: Village
+    4300014: Terrain_Yard
+    4300016: Ocean
+    4300018: FountainWater
+    4300020: DistantMatte_01
+    4300022: DistantMatte_02
+    4300024: DistantMatte_03
+    4300026: DistantMatte_04
+    4300028: DistantMatte_05
+    4300030: DistantMatte_06
+    4300032: DistantMatte_07
+    4300034: DistantMatte_08
+    4300036: Vase
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 1
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 0
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

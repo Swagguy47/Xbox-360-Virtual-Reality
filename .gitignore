@@ -76,3 +76,4 @@ crashlytics-build.properties
 /X360VR/Library
 /X360VR/Assets/360VR/Models/Test
 /X360VR/obj
+/X360VR/Temp
