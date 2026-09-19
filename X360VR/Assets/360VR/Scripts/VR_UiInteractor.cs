@@ -13,7 +13,7 @@ public class VR_UiInteractor : MonoBehaviour {
 	Collider currentCollider;
 
 	void Start(){
-		//SetActive (true);
+		SetActive (true);
 	}
 
 	void Update(){
