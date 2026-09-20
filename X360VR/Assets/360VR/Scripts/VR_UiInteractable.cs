@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class VR_UiInteractable : MonoBehaviour {
-	[SerializeField] Button button;
+	[SerializeField] UnityEvent onSelected;
 
 	[Tooltip("Optional")]
 	[SerializeField] Animator hoverAnim;
@@ -16,6 +16,8 @@ public class VR_UiInteractable : MonoBehaviour {
 	}
 
 	public void Select(){
-		button.onClick.Invoke();
+		onSelected.Invoke();
+		if (hoverAnim != null)
+			hoverAnim.SetTrigger ("selected");
 	}
 }

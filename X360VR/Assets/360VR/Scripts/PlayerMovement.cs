@@ -103,11 +103,12 @@ public class PlayerMovement : MonoBehaviour
         var steep = IsSteep(hitInfo);
         playerVelocity += (steep ? SteepAdustedVelocity(hitInfo) : Physics.gravity * Time.deltaTime);
 
-		controller.AddForce(playerVelocity * Time.deltaTime, ForceMode.VelocityChange);
+		//controller.AddForce(playerVelocity * Time.deltaTime, ForceMode.VelocityChange);
 		var gravity = controller.velocity.y;
 		var clampedVel = Vector3.ClampMagnitude (controller.velocity, maxSpeed);
 		var combinedVel = new Vector3(clampedVel.x, gravity, clampedVel.z);
-		controller.velocity = combinedVel;
+		//controller.velocity = combinedVel;
+		controller.velocity = playerVelocity;
     }
 
 
@@ -187,12 +188,13 @@ public class PlayerMovement : MonoBehaviour
     {
         if (hitInfo.point != Vector3.zero)
         {
-            var slopeRotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal);
+			return Vector3.ProjectOnPlane (vel, hitInfo.normal);
+            /*var slopeRotation = Quaternion.FromToRotation(Vector3.up, hitInfo.normal);
             var adjustedVel = slopeRotation * vel;
 
             //  check is slope
             if (adjustedVel.y < 0)
-                return adjustedVel;
+                return adjustedVel;*/
         }
 
         return vel;
