@@ -25,6 +25,8 @@ namespace TrackingBridge
 
         //  TODO
         static byte[] CreatePacket() {
+            var writer = new BinaryWriter(new MemoryStream());
+            //writer.Write();
             throw new NotImplementedException();
         }
     }
