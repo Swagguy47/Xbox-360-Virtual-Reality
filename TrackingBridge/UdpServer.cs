@@ -13,13 +13,20 @@ namespace TrackingBridge
         //  https://stackoverflow.com/questions/20038943/simple-udp-example-to-send-and-receive-data-from-same-socket
         public static void Init(string ip, int port) 
         {
-            UdpClient server = new(ip, port);
+            //var endpoint = new IPEndPoint(port);
+            UdpClient server = new(port);//new(ip, port);
+
+            Console.WriteLine($"listening on: {port}");
 
             while (true) {
-                var remoteEP = new IPEndPoint(IPAddress.Any, 11000);
-                var data = server.Receive(ref remoteEP); // listen on port 11000
-                Console.Write("receive data from " + remoteEP.ToString());
-                server.Send(new byte[] { 1 }, 1, remoteEP); // reply back
+                //send
+                IPEndPoint xboxEP = new IPEndPoint(IPAddress.Parse("192.168.50.2"),47000);
+                server.Send(new byte[] { 1 }, 1, xboxEP); // reply back
+
+                //  receive
+                var remoteEP = new IPEndPoint(IPAddress.Any, 0);
+                var data = server.Receive(ref remoteEP); // receiving data
+                Console.Write("receive data from " + remoteEP.ToString() + " length: " + data.Length);
             }
         }
 

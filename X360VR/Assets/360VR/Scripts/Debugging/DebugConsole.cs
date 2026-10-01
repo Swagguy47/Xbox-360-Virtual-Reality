@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class DebugConsole : MonoBehaviour {
 
+	[SerializeField] TextMesh fallbackText;
 	string[] logs = {"", "", "", "", ""};
 	string combinedLogs = "";
 
@@ -39,6 +40,11 @@ public class DebugConsole : MonoBehaviour {
 			else if(logs[i] != string.Empty)
 				combinedLogs += "\n>";
 			combinedLogs += logs[i];
+		}
+
+		if (fallbackText != null) {
+			fallbackText.text = combinedLogs;
+			fallbackText.color = logColor;
 		}
 	}
 

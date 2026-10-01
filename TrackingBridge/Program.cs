@@ -24,7 +24,7 @@ var xbIp = XboxIp(pcIp);
 
 //  TODO:
 //  move this all to a first time setup func
-Console.WriteLine($"\nSet your Xbox 360 network configuration to match these IP settings:\n");
+Console.WriteLine($"Ethernet connection found!\nSet your Xbox 360 network configuration to match these IP settings:\n");
 Console.WriteLine("-------------------------------------------------------");
 Console.WriteLine($"    IP Address: {xbIp} \n\n    Subnet Mask: 255.255.255.0 \n\n    Gateway: {pcIp}");
 Console.WriteLine("-------------------------------------------------------");
@@ -34,7 +34,7 @@ Console.Clear();
 
 //  server
 int port = 47000;
-UdpServer.Init(xbIp, port);
+UdpServer.Init(pcIp, port);
 
 static string FindEthernet()
 {
