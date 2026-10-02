@@ -21,14 +21,14 @@ public class DebugConsole : MonoBehaviour {
 
 	void ParseUnityLog(string condition, string stackTrace, LogType type)
 	{
-		if (logs [0].Contains (condition))
+		if (logs [0] ==  ">" + condition || logs[0] == ">" + condition + " [multiple]")
 			logs [0] = ">" + condition + " [multiple]";
 		else {
 			logs[4] = logs[3];
 			logs[3] = logs [2];
 			logs[2] = logs [1];
 			logs[1] = logs [0];
-			logs[0] = condition;
+			logs[0] = ">" + condition;
 		}
 
 		logColor = GetLogColor(type);
@@ -36,9 +36,9 @@ public class DebugConsole : MonoBehaviour {
 		combinedLogs = "";
 		for(int i = 0; i < logs.Length; i++) {
 			if (i == 0)
-				combinedLogs = ">";
+				combinedLogs = "";
 			else if(logs[i] != string.Empty)
-				combinedLogs += "\n>";
+				combinedLogs += "\n";
 			combinedLogs += logs[i];
 		}
 

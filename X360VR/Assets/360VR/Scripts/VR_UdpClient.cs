@@ -10,8 +10,12 @@ public class VR_UdpClient : MonoBehaviour {
 
 	//string xbIp, pcIp;
 	UdpClient client;
-	Thread dataThread;
+	//Thread dataThread;
 	IPEndPoint endpoint;
+
+	byte[] data;
+	float connection = 3;
+	[HideInInspector] public bool connected;
 
 	//https://stackoverflow.com/questions/20038943/simple-udp-example-to-send-and-receive-data-from-same-socket
 	// Use this for initialization
@@ -45,12 +49,23 @@ public class VR_UdpClient : MonoBehaviour {
 
 	void Update(){
 		if (client.Available > 0) {
-			try{
-				byte[] data = client.Receive(ref endpoint);
-				Debug.Log("received packet! " + data.Length + " bytes, from: " + endpoint.Address + ":" + endpoint.Port);
+			try {
+				data = client.Receive (ref endpoint);
+				if (connection >= 3){
+					connected = true;
+					Debug.Log ("connected!");
+				}
+				connection = 0;
+				//Debug.Log("received packet! " + data.Length + " bytes, from: " + endpoint.Address + ":" + endpoint.Port);
+			} catch (SocketException) {
+				connection += Time.deltaTime;
 			}
-			catch(SocketException){
-			}
+		} else if (connected){
+			connection += Time.deltaTime;
+		}
+		if (connection >= 3 & connected) {
+			connected = false;
+			Debug.Log("disconnected!");
 		}
 	}
 
@@ -76,6 +91,6 @@ public class VR_UdpClient : MonoBehaviour {
 	//	cleanup
 	void OnApplicationQuit(){
 		client.Close ();
-		dataThread.Abort();
+		//dataThread.Abort();
 	}
 }
