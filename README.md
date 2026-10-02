@@ -8,16 +8,16 @@ The project works in three parts which all come together to make the demo a real
 - X360VR is sideloaded onto a devkit or modded console and receives the tracking & input data from the bridge, then implements it in a full 6DoF + motion controller demo game which is rendered as a split stereoscopic picture onto the connected headset display.
 
 # Planned Milestones:
-- 0.1 - Tools and pipeline are set up & a playable console build has been tested.
-- 0.2 - Build is stable and a placeholder foundation for testing is implemented.
-- 0.3 - Stereoscopic rendering & lens correction run well on console and can be calibrated.
-- 0.4 - Controller & headset tracking positions & orientations respond to mock data.
-- 0.5 - TrackingBridge can send packets to the console.
-- 0.6 - Console UDP receiver can decode packets into inputs and tracking info.
-- 0.7 - TrackingBridge can read and send SteamVR tracking data.
-- 0.8 - TrackingBridge can read and send SteamVR inputs.
-- 0.9 - VR Controller inputs are handled and respond to mock data.
-- 1.0 - Console demo content is created, bugfixing, QOL features added.
+- [x] - Tools and pipeline are set up & a playable console build has been tested.
+- [x] - Build is stable and a placeholder foundation for testing is implemented.
+- [x] - Split stereoscopic rendering & lens correction run well on console & complex scenes.
+- [x] - TrackingBridge can send and receive packets from the console.
+- [ ] - Controller & headset tracking positions & orientations respond to mock data.
+- [ ] - Lens correction, view offset, fov & ipd can be calibrated and saved to the pc.
+- [ ] - TrackingBridge can read and send SteamVR tracking data.
+- [ ] - TrackingBridge can read and send SteamVR inputs.
+- [ ] - VR Controller inputs are handled and respond to received data.
+- [ ] - Console demo content is created, bugfixing, QOL features added.
 
 *This timeline of planned features is how I will track versions & progress on this project.*
 
@@ -40,7 +40,8 @@ Bambu Slicer (Headset Files)
 2. Unzip `X360VR.zip` and sideload the game folder onto a devkit or modded Xbox 360 console.
 3. Connect your Xbox 360 to a PC via Ethernet & to your headset via HDMI.
 4. Launch SteamVR and ensure your controllers & headset-mounted tracker are all turned on & detected.
-5. Unzip & run `TrackingBridge.zip` while SteamVR is running.
+5. Unzip & run `TrackingBridge` while SteamVR is running.
+6. Configure the Xbox 360's IP settings to the values printed in TrackingBridge.
 6. Launch the demo (`X360VR.xex`) on your console and put on the headset.
 
 # 🚫 No AI 🚫
