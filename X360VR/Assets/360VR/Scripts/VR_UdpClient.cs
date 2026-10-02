@@ -5,6 +5,8 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System;
+using System.IO;
+using System.Text;
 
 public class VR_UdpClient : MonoBehaviour {
 
@@ -17,14 +19,18 @@ public class VR_UdpClient : MonoBehaviour {
 	float connection = 3;
 	[HideInInspector] public bool connected;
 
+	string pcIp;
+	int port;
+
 	//https://stackoverflow.com/questions/20038943/simple-udp-example-to-send-and-receive-data-from-same-socket
 	// Use this for initialization
 	void Start(){
 
 		//xbIp = FindEthernet();
 		//pcIp = PcIp(xbIp);
+		port = 47000;
 
-		client = new UdpClient(47000);
+		client = new UdpClient(port);
 
 		client.Client.Blocking = false;
 
@@ -35,7 +41,7 @@ public class VR_UdpClient : MonoBehaviour {
 		dataThread.Start();*/
 
 		//	test
-		try{
+		/*try{
 			IPEndPoint pc = new IPEndPoint(IPAddress.Parse("192.168.50.1"), 47000 );
 			byte[] data = {4,7};
 
@@ -44,7 +50,12 @@ public class VR_UdpClient : MonoBehaviour {
 		}
 		catch (Exception e){
 			Debug.Log("UDP send error: " + e.ToString());
-		}
+		}*/
+	}
+
+	void SendPacket(byte[] packet){
+		IPEndPoint pcEP = new IPEndPoint(IPAddress.Parse(pcIp), port);
+		client.Send(packet, packet.Length, pcEP);
 	}
 
 	void Update(){
@@ -56,6 +67,9 @@ public class VR_UdpClient : MonoBehaviour {
 					Debug.Log ("connected!");
 				}
 				connection = 0;
+				pcIp = endpoint.Address.ToString();	//	caches pcip
+				Debug.Log("Cached ip as: " + pcIp);
+				DecodePacket(data);
 				//Debug.Log("received packet! " + data.Length + " bytes, from: " + endpoint.Address + ":" + endpoint.Port);
 			} catch (SocketException) {
 				connection += Time.deltaTime;
@@ -67,6 +81,82 @@ public class VR_UdpClient : MonoBehaviour {
 			connected = false;
 			Debug.Log("disconnected!");
 		}
+	}
+
+	//	copied from TrackingBridge
+	//	should this be a seperate dll shared between both?
+	void DecodePacket(byte[] packet) 
+	{
+		using (MemoryStream stream = new MemoryStream(packet))
+		using (BinaryReader reader = new BinaryReader(stream)) {
+
+			//  header :3
+			//var id = reader.ReadString();
+			var idRaw = reader.ReadBytes(6);
+			var id = Encoding.ASCII.GetString(idRaw);
+			var type = reader.ReadByte();
+
+			if (id != "x360vr") {
+				Console.WriteLine("invalid packet discarded.");
+				return;
+			}
+
+			Debug.Log("Received packet: " + (VR_Utils.PacketType)type);
+
+			switch ((VR_Utils.PacketType)type) 
+			{
+			case VR_Utils.PacketType.ack: { HandleAck(reader); break; }
+			case VR_Utils.PacketType.config: { HandleConfig(reader); break; }
+			case VR_Utils.PacketType.vrData: { HandleVRData(reader); break; }
+			}
+		}
+	}
+
+	private void HandleVRData(BinaryReader reader)
+	{
+		throw new NotImplementedException();
+	}
+
+	private void HandleConfig(BinaryReader reader)
+	{
+		SendPacket(CreatePacket(VR_Utils.PacketType.ack));
+		throw new NotImplementedException();
+	}
+
+	private void HandleAck(BinaryReader reader)
+	{
+		SendPacket(CreatePacket(VR_Utils.PacketType.ack));
+		Console.WriteLine("Responded to pc ping");
+		//throw new NotImplementedException();
+	}
+
+	byte[] CreatePacket(VR_Utils.PacketType type) {
+		Debug.Log ("Creating packet: " + type.ToString());
+		switch(type)
+		{
+		case VR_Utils.PacketType.ack : 
+			{ 
+				return MakeHeader(type);
+			}
+		case VR_Utils.PacketType.config:
+			{
+				return MakeHeader(type);
+			}
+		}
+		return null;
+	}
+
+	byte[] MakeHeader(VR_Utils.PacketType type) 
+	{
+		var header = new byte[7];
+		//  id
+		byte[] id = Encoding.ASCII.GetBytes("x360vr");
+		System.Buffer.BlockCopy(id, 0, header, 0, id.Length);
+
+		//  type
+		header[6] = Convert.ToByte((int)type);
+
+		return header;
 	}
 
 	//	seperate thread

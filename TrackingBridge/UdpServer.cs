@@ -58,7 +58,7 @@ namespace TrackingBridge
                             pingWait--;
                         else {
                             pingWait = 120;
-                            CreatePacket(Utils.PacketType.ack);
+                            SendPacket(CreatePacket(Utils.PacketType.ack));
                             Console.Write(".");
                         }
                         break;
@@ -75,6 +75,9 @@ namespace TrackingBridge
 
         static void SendPacket(byte[] packet) 
         {
+            foreach (byte b in packet) {
+                //Console.WriteLine(b);
+            }
             IPEndPoint xboxEP = new IPEndPoint(IPAddress.Parse(Utils.xbIp), Utils.port);
             server.Send(packet, packet.Length, xboxEP);
         }
@@ -106,6 +109,7 @@ namespace TrackingBridge
             return null;
         }
 
+        //  maybe rewrite to use writers?
         static byte[] MakeHeader(Utils.PacketType type) 
         {
             var header = new byte[7];
@@ -125,8 +129,10 @@ namespace TrackingBridge
             using (BinaryReader reader = new BinaryReader(stream)) {
 
                 //  header :3
-                var id = reader.ReadString();
-                var type = reader.ReadInt32();
+                //var id = reader.ReadString();
+                var idRaw = reader.ReadBytes(6);
+                var id = Encoding.ASCII.GetString(idRaw);
+                var type = reader.ReadByte();
 
                 if (id != "x360vr") {
                     Console.WriteLine("invalid packet discarded.");
@@ -149,7 +155,7 @@ namespace TrackingBridge
 
         private static void HandleConfig(BinaryReader reader)
         {
-            CreatePacket(Utils.PacketType.ack);
+            SendPacket(CreatePacket(Utils.PacketType.ack));
             throw new NotImplementedException();
         }
 
@@ -158,17 +164,17 @@ namespace TrackingBridge
             if (serverState == Utils.ServerState.awaitPing)
             {
                 ChangeState(Utils.ServerState.configHandshake);
-                CreatePacket(Utils.PacketType.config);
+                SendPacket(CreatePacket(Utils.PacketType.config));
             }
             else if (serverState == Utils.ServerState.configHandshake)
             {
                 ChangeState(Utils.ServerState.trackingUpdates);
                 Console.WriteLine("Everything's ready!");
             }
-            else { 
+            /*else { 
                 CreatePacket(Utils.PacketType.ack);
                 Console.WriteLine("Responded to console ping");
-            }
+            }*/
             //throw new NotImplementedException();
         }
 
