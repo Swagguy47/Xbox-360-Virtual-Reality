@@ -92,11 +92,11 @@ public class VR_UdpClient : MonoBehaviour {
 
 			//  header :3
 			//var id = reader.ReadString();
-			var idRaw = reader.ReadBytes(6);
+			var idRaw = reader.ReadBytes(3);
 			var id = Encoding.ASCII.GetString(idRaw);
 			var type = reader.ReadByte();
 
-			if (id != "x360vr") {
+			if (id != "xvr") {
 				Console.WriteLine("invalid packet discarded.");
 				return;
 			}
@@ -105,10 +105,14 @@ public class VR_UdpClient : MonoBehaviour {
 
 			switch ((VR_Utils.PacketType)type) 
 			{
-			case VR_Utils.PacketType.ack: { HandleAck(reader); break; }
+			case VR_Utils.PacketType.ack: { HandleAck(); break; }
 			case VR_Utils.PacketType.config: { HandleConfig(reader); break; }
 			case VR_Utils.PacketType.vrData: { HandleVRData(reader); break; }
 			}
+			//	untested
+			reader.Close();
+			stream.Close();
+			stream.Dispose();
 		}
 	}
 
@@ -123,7 +127,7 @@ public class VR_UdpClient : MonoBehaviour {
 		throw new NotImplementedException();
 	}
 
-	private void HandleAck(BinaryReader reader)
+	private void HandleAck()
 	{
 		SendPacket(CreatePacket(VR_Utils.PacketType.ack));
 		Console.WriteLine("Responded to pc ping");
@@ -148,13 +152,13 @@ public class VR_UdpClient : MonoBehaviour {
 
 	byte[] MakeHeader(VR_Utils.PacketType type) 
 	{
-		var header = new byte[7];
+		var header = new byte[4];
 		//  id
-		byte[] id = Encoding.ASCII.GetBytes("x360vr");
+		byte[] id = Encoding.ASCII.GetBytes("xvr");
 		System.Buffer.BlockCopy(id, 0, header, 0, id.Length);
 
 		//  type
-		header[6] = Convert.ToByte((int)type);
+		header[3] = Convert.ToByte((int)type);
 
 		return header;
 	}

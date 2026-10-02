@@ -23,7 +23,8 @@ namespace TrackingBridge
             disconnected = 0,
             awaitPing = 1,
             configHandshake = 2,
-            trackingUpdates = 3
+            trackingUpdates = 3,
+            loadingBlackout = 4 //  ignore lack of heartbeat until ack is received when loading is finished
         };
 
         public enum PacketType

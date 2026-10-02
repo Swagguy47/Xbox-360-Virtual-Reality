@@ -8,6 +8,11 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
+//  I want to prioritize byte array operations over binarywriter streams in packets that are important to runtime performance
+//  to reduce any potential overhead or latency. I believe binarywriter introduces extra data to packets than is technically nessicary
+//  which could bog down the x360 when decoding, especially since VR_UdpClient now receives on main thread. Although differences could
+//  be very minimal if actually benchmarked.
+
 namespace TrackingBridge
 {
     internal class UdpServer
@@ -48,7 +53,7 @@ namespace TrackingBridge
             switch (serverState) {
                 case Utils.ServerState.disconnected: {
                         ChangeState(Utils.ServerState.awaitPing);
-                        Console.WriteLine("Listening for console");
+                        Console.WriteLine($"Listening for console (port: {Utils.port})");
                         break;
                     }
                 case Utils.ServerState.awaitPing:
@@ -112,13 +117,13 @@ namespace TrackingBridge
         //  maybe rewrite to use writers?
         static byte[] MakeHeader(Utils.PacketType type) 
         {
-            var header = new byte[7];
+            var header = new byte[4];
             //  id
-            byte[] id = Encoding.ASCII.GetBytes("x360vr");
+            byte[] id = Encoding.ASCII.GetBytes("xvr");
             System.Buffer.BlockCopy(id, 0, header, 0, id.Length);
 
             //  type
-            header[6] = Convert.ToByte((int)type);
+            header[3] = Convert.ToByte((int)type);
             
             return header;
         }
@@ -130,21 +135,27 @@ namespace TrackingBridge
 
                 //  header :3
                 //var id = reader.ReadString();
-                var idRaw = reader.ReadBytes(6);
+                var idRaw = reader.ReadBytes(3);
                 var id = Encoding.ASCII.GetString(idRaw);
                 var type = reader.ReadByte();
 
-                if (id != "x360vr") {
+                if (id != "xvr") {
                     Console.WriteLine("invalid packet discarded.");
                     return;
                 }
 
                 switch ((Utils.PacketType)type) 
                 {
-                    case Utils.PacketType.ack: { HandleAck(reader); break; }
+                    case Utils.PacketType.ack: { HandleAck(); break; }
                     case Utils.PacketType.config: { HandleConfig(reader); break; }
                     case Utils.PacketType.heartbeat: { HandleHeartbeat(reader); break; }
                 }
+
+                //  untested
+                reader.Close();
+                reader.Dispose();
+                stream.Close();
+                stream.Dispose();
             }
         }
 
@@ -159,10 +170,11 @@ namespace TrackingBridge
             throw new NotImplementedException();
         }
 
-        private static void HandleAck(BinaryReader reader)
+        private static void HandleAck()
         {
             if (serverState == Utils.ServerState.awaitPing)
             {
+                Console.WriteLine("response received");
                 ChangeState(Utils.ServerState.configHandshake);
                 SendPacket(CreatePacket(Utils.PacketType.config));
             }
@@ -170,6 +182,26 @@ namespace TrackingBridge
             {
                 ChangeState(Utils.ServerState.trackingUpdates);
                 Console.WriteLine("Everything's ready!");
+            }
+            switch (serverState) 
+            {
+                case Utils.ServerState.awaitPing: {
+                        Console.WriteLine("response received");
+                        ChangeState(Utils.ServerState.configHandshake);
+                        SendPacket(CreatePacket(Utils.PacketType.config));
+                        break; 
+                    }
+                case Utils.ServerState.configHandshake:
+                    {
+                        ChangeState(Utils.ServerState.trackingUpdates);
+                        Console.WriteLine("Everything's ready!");
+                        break;
+                    }
+                case Utils.ServerState.loadingBlackout:
+                    {
+                        ChangeState(Utils.ServerState.trackingUpdates);
+                        break;
+                    }
             }
             /*else { 
                 CreatePacket(Utils.PacketType.ack);
