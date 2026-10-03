@@ -23,10 +23,13 @@ namespace TrackingBridge
         public static Utils.ServerState serverState = Utils.ServerState.disconnected;
 
         static int pingWait = 0;    //  HACK: should probably be a different timer
+        static int heartbeatLifetime = 0;
 
         //  https://stackoverflow.com/questions/20038943/simple-udp-example-to-send-and-receive-data-from-same-socket
         public static void Init(int port) 
         {
+            Console.WriteLine("(You can start the demo now, if you haven't already)\n");
+
             //var endpoint = new IPEndPoint(port);
             server = new(port);//new(ip, port);
 
@@ -70,11 +73,19 @@ namespace TrackingBridge
                     }
                 case Utils.ServerState.trackingUpdates:
                     {
-                        
+                        SendPacket(CreatePacket(Utils.PacketType.vrData));
                         break;
                     }
             }
 
+            if (heartbeatLifetime >= 750) {
+                Console.WriteLine("x360vr is not responding, restarting connection.");
+                ChangeState(Utils.ServerState.disconnected);
+                heartbeatLifetime = 0;
+            }
+
+            if(serverState == Utils.ServerState.trackingUpdates)
+                heartbeatLifetime++;
             //UI.ShowServerUI();
         }
 
@@ -254,13 +265,35 @@ namespace TrackingBridge
 
         private static void HandleHeartbeat(BinaryReader reader)
         {
-            throw new NotImplementedException();
+            //  TODO:
+            var frameTiming = reader.ReadSingle();
+            var blackout = reader.ReadBoolean();
+
+            if (blackout)
+                ChangeState(Utils.ServerState.loadingBlackout);
+            else if (serverState == Utils.ServerState.loadingBlackout)
+                ChangeState(Utils.ServerState.trackingUpdates);
+
+            heartbeatLifetime = 0;
+            //throw new NotImplementedException();
         }
 
         private static void HandleConfig(BinaryReader reader)
         {
+            Config.ipd = reader.ReadSingle();
+            Config.fov = reader.ReadSingle();
+            Config.cubicDistortion = reader.ReadSingle();
+            Config.distortion = reader.ReadSingle();
+            Config.scale = reader.ReadSingle();
+            Config.viewOffset.X = reader.ReadSingle();
+            Config.viewOffset.Y = reader.ReadSingle();
+            Config.viewOffset.Z = reader.ReadSingle();
+
+            Config.WriteConfig();
+            Console.WriteLine("Config file has been updated remotely.");
+
             SendPacket(CreatePacket(Utils.PacketType.ack));
-            throw new NotImplementedException();
+            //throw new NotImplementedException();
         }
 
         private static void HandleAck()
@@ -275,26 +308,6 @@ namespace TrackingBridge
             {
                 ChangeState(Utils.ServerState.trackingUpdates);
                 Console.WriteLine("Everything's ready!");
-            }
-            switch (serverState) 
-            {
-                case Utils.ServerState.awaitPing: {
-                        Console.WriteLine("response received");
-                        ChangeState(Utils.ServerState.configHandshake);
-                        SendPacket(CreatePacket(Utils.PacketType.config));
-                        break; 
-                    }
-                case Utils.ServerState.configHandshake:
-                    {
-                        ChangeState(Utils.ServerState.trackingUpdates);
-                        Console.WriteLine("Everything's ready!");
-                        break;
-                    }
-                case Utils.ServerState.loadingBlackout:
-                    {
-                        ChangeState(Utils.ServerState.trackingUpdates);
-                        break;
-                    }
             }
             /*else { 
                 CreatePacket(Utils.PacketType.ack);
