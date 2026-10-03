@@ -28,6 +28,8 @@ namespace TrackingBridge
             }
             Utils.xbIp = Utils.XboxIp(Utils.pcIp);
 
+            Config.ReadConfig();
+
             //  display ideal 360 ip settings
             Console.WriteLine("Ethernet connection found!");
             UI.ShowIpSettings();

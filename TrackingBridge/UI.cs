@@ -22,7 +22,7 @@ namespace TrackingBridge
 
         public static void ShowIpSettings() 
         {
-            Console.WriteLine($"Set your Xbox 360 network configuration to match these IP settings:\n");
+            Console.WriteLine($"\nSet your Xbox 360 network configuration to match these IP settings:\n");
             UI.Divider();
             Console.WriteLine($"    IP Address: {Utils.xbIp} \n\n    Subnet Mask: {Utils.FindEthernet(Utils.EthernetRequest.subnetMask)} \n\n    Gateway: {Utils.pcIp}");
             UI.Divider();

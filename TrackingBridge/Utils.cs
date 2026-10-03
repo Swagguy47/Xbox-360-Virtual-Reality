@@ -18,13 +18,20 @@ namespace TrackingBridge
             subnetMask = 1
         };
 
+        public enum DeviceType
+        {
+            leftController = 0,
+            rightController = 1,
+            headset = 2
+        };
+
         public enum ServerState
         {
             disconnected = 0,
             awaitPing = 1,
             configHandshake = 2,
             trackingUpdates = 3,
-            loadingBlackout = 4 //  ignore lack of heartbeat until ack is received when loading is finished
+            loadingBlackout = 4 //  ignore lack of heartbeat until new one is received when loading is finished. & reduces 360 packet buildup if tracking data is stopped
         };
 
         public enum PacketType

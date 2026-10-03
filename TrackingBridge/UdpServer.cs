@@ -108,7 +108,76 @@ namespace TrackingBridge
                 }
                 case Utils.PacketType.config:
                     {
-                        return MakeHeader(type);
+                        //  HACK: this probably garbage heavy
+                        var header = MakeHeader(type);
+
+                        byte[] data;
+
+                        using (MemoryStream stream = new MemoryStream())
+                        using (BinaryWriter writer = new BinaryWriter(stream))
+                        {
+                            writer.Write(Config.ipd);
+                            writer.Write(Config.fov);
+                            writer.Write(Config.cubicDistortion);
+                            writer.Write(Config.distortion);
+                            writer.Write(Config.scale);
+                            writer.Write(Config.viewOffset.X);
+                            writer.Write(Config.viewOffset.Y);
+                            writer.Write(Config.viewOffset.Z);
+
+                            data = stream.ToArray();
+
+                            //  untested
+                            writer.Close();
+                            writer.Dispose();
+                            stream.Close();
+                            stream.Dispose();
+                        }
+
+                        byte[] packet = new byte[header.Length + data.Length];
+
+                        Buffer.BlockCopy(header, 0, packet, 0, header.Length);
+                        Buffer.BlockCopy(data, 0, packet, header.Length, data.Length);
+
+                        return packet;
+                    }
+                case Utils.PacketType.vrData:
+                    {
+                        //  HACK: this probably garbage heavy
+                        var header = MakeHeader(type);
+                        /*var headsetPose = VR.GetTrackingPose(Utils.DeviceType.headset);
+                        var leftControlPose = VR.GetTrackingPose(Utils.DeviceType.leftController);
+                        var rightControlPose = VR.GetTrackingPose(Utils.DeviceType.rightController);
+                        var leftInput = VR.GetInput(Utils.DeviceType.leftController);
+                        var rightInput = VR.GetInput(Utils.DeviceType.rightController);*/
+
+                        byte[] data;
+
+                        using (MemoryStream stream = new MemoryStream())
+                        using (BinaryWriter writer = new BinaryWriter(stream))
+                        {
+                            WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.headset));
+                            WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.leftController));
+                            WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.rightController));
+                            
+                            WriteInput(writer, VR.GetInput(Utils.DeviceType.leftController));
+                            WriteInput(writer, VR.GetInput(Utils.DeviceType.rightController));
+
+                            data = stream.ToArray();
+
+                            //  untested
+                            writer.Close();
+                            writer.Dispose();
+                            stream.Close();
+                            stream.Dispose();
+                        }
+
+                        byte[] packet = new byte[header.Length + data.Length];
+
+                        Buffer.BlockCopy(header, 0, packet, 0, header.Length);
+                        Buffer.BlockCopy(data, 0, packet, header.Length, data.Length);
+
+                        return packet;
                     }
             }
             return null;
@@ -126,6 +195,30 @@ namespace TrackingBridge
             header[3] = Convert.ToByte((int)type);
             
             return header;
+        }
+
+        static void WriteTrackingPose(BinaryWriter writer, Utils.TrackingPose pose) 
+        {
+            writer.Write(pose.position.X);
+            writer.Write(pose.position.Y);
+            writer.Write(pose.position.Z);
+
+            writer.Write(pose.rotation.X);
+            writer.Write(pose.rotation.Y);
+            writer.Write(pose.rotation.Z);
+            writer.Write(pose.rotation.W);
+        }
+
+        static void WriteInput(BinaryWriter writer, Utils.Input input)
+        {
+            writer.Write(input.indexTrigger);
+            writer.Write(input.handTrigger);
+            writer.Write(input.thumbstick.X);
+            writer.Write(input.thumbstick.Y);
+            writer.Write(input.startButton);
+            writer.Write(input.button1);
+            writer.Write(input.button2);
+            writer.Write(input.thumbRest);
         }
 
         static void DecodePacket(byte[] packet) 
