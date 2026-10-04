@@ -156,11 +156,6 @@ namespace TrackingBridge
                     {
                         //  HACK: this probably garbage heavy
                         var header = MakeHeader(type);
-                        /*var headsetPose = VR.GetTrackingPose(Utils.DeviceType.headset);
-                        var leftControlPose = VR.GetTrackingPose(Utils.DeviceType.leftController);
-                        var rightControlPose = VR.GetTrackingPose(Utils.DeviceType.rightController);
-                        var leftInput = VR.GetInput(Utils.DeviceType.leftController);
-                        var rightInput = VR.GetInput(Utils.DeviceType.rightController);*/
 
                         byte[] data;
 
@@ -170,7 +165,7 @@ namespace TrackingBridge
                             WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.headset));
                             WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.leftController));
                             WriteTrackingPose(writer, VR.GetTrackingPose(Utils.DeviceType.rightController));
-                            
+
                             WriteInput(writer, VR.GetInput(Utils.DeviceType.leftController));
                             WriteInput(writer, VR.GetInput(Utils.DeviceType.rightController));
 

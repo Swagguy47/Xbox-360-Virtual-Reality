@@ -12,11 +12,25 @@ namespace TrackingBridge
         static Utils.TrackingPose workPose = new(); //  reusing the same one to reduce garbage
         static Utils.Input workInput = new();
 
+        //  temp
+        static double x;
+
         public static Utils.TrackingPose GetTrackingPose(Utils.DeviceType deviceType) 
         {
             //  TODO:
             //  replace with real OpenVR data
-            workPose.position = new(0, 0, 0);
+
+            //  placeholder sine wave stuff for testing trackingdata packets
+            if (x >= Math.PI * 2)
+                x = 0;
+
+            x += 0.01f;
+
+            float sinY = 0;
+            sinY = (float)Math.Sin(x) / 3;
+            sinY = sinY + 1.5f;
+
+            workPose.position = new(0, sinY, 0);
             workPose.rotation = new(0, 0, 0, 0);
             return workPose;
         }

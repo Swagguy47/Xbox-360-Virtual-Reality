@@ -15,9 +15,13 @@ public class VR_LensCorrection : MonoBehaviour {
 	//	cubicDistortion mostly effects the image edges
 	//	distortion effects the whole image
 	//	I personally only use cubicDistortion
-	static void SetCorrection(float cubicDistortion, float distortion = 0){
+	public static void SetCorrection(float cubicDistortion, float distortion = 0, float setScale = -1){
 		//	this should scale the image to best fit given any distortion, but probably isn't perfect
-		var scale = (1f - (cubicDistortion == 0 ? 0 : cubicDistortion / 10)) - (distortion == 0 ? 0 : distortion / 5);
+		float scale;
+		if(setScale == -1)
+			scale = (1f - (cubicDistortion == 0 ? 0 : cubicDistortion / 10)) - (distortion == 0 ? 0 : distortion / 5);
+		else
+			scale = setScale;
 
 		leftEye.SetFloat("_cubicDistortion", cubicDistortion);
 		leftEye.SetFloat("_distortion", distortion);
@@ -28,11 +32,15 @@ public class VR_LensCorrection : MonoBehaviour {
 		rightEye.SetFloat("_scale", scale);
 	}
 
-	static float GetCubicDistortion(){
+	public static float GetCubicDistortion(){
 		return leftEye.GetFloat ("_cubicDistortion");
 	}
 
-	static float GetDistortion(){
+	public static float GetDistortion(){
 		return leftEye.GetFloat ("_distortion");
+	}
+
+	public static float GetScale(){
+		return leftEye.GetFloat ("_scale");
 	}
 }
