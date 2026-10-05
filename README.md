@@ -1,5 +1,5 @@
 # Xbox 360 Virtual Reality Demo
-An experimental Xbox 360 game featuring stereoscopic rendering & handling of real time tracking data & inputs from a connected PC, resulting in full 6-degrees-of-freedom Virtual Realty playable on console.
+A technical demonstration of Virtual Reality playable on Xbox 360. Featuring stereoscopic rendering & real time tracking data & inputs from a connected PC, resulting in a full 6-degrees-of-freedom experience running smoothly on seventh generation console hardware.
 
 # Architecture:
 The project works in three parts which all come together to make the demo a reality.
@@ -12,7 +12,7 @@ The project works in three parts which all come together to make the demo a real
 - [x] - Build is stable and a placeholder foundation for testing is implemented.
 - [x] - Split stereoscopic rendering & lens correction run well on console & complex scenes.
 - [x] - TrackingBridge can send and receive packets from the console.
-- [ ] - Controller & headset tracking positions & orientations respond to mock data.
+- [x] - Controller & headset tracking positions & orientations respond to mock data.
 - [ ] - Lens correction, view offset, fov & ipd can be calibrated and saved to the pc.
 - [ ] - TrackingBridge can read and send SteamVR tracking data.
 - [ ] - TrackingBridge can read and send SteamVR inputs.
@@ -20,19 +20,6 @@ The project works in three parts which all come together to make the demo a real
 - [ ] - Console demo content is created, bugfixing, QOL features added.
 
 *This timeline of planned features is how I will track versions & progress on this project.*
-
-# Tools Utilized:
-Unity 5.4.1f1 (X360VR)
-
-Visual Studio 2010 Ultimate (X360VR)
-
-Xbox 360 SDK 21256.8 (X360VR)
-
-Visual Studio 2022 (TrackingBridge)
-
-OpenVR SDK (TrackingBridge)
-
-Bambu Slicer (Headset Files)
 
 # Setup:
 1. Assemble your own basic HDMI panel VR headset. Details listed in `HeadsetFiles` folder.
