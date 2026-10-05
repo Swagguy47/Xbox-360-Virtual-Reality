@@ -14,7 +14,7 @@ The project works in three parts which all come together to make the demo a real
 - [x] - TrackingBridge can send and receive packets from the console.
 - [x] - Controller & headset tracking positions & orientations respond to mock data.
 - [ ] - Lens correction, view offset, fov & ipd can be calibrated and saved to the pc.
-- [ ] - TrackingBridge can read and send SteamVR tracking data.
+- [x] - TrackingBridge can read and send SteamVR tracking data.
 - [ ] - TrackingBridge can read and send SteamVR inputs.
 - [ ] - VR Controller inputs are handled and respond to received data.
 - [ ] - Console demo content is created, bugfixing, QOL features added.
