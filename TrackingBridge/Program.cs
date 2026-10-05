@@ -2,6 +2,7 @@
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using TrackingBridge;
+using OVRSharp;
 
 //  networking understanding:
 //  pcip: xx.xx.xx.67 (specific to the ethernet network)
@@ -28,10 +29,13 @@ namespace TrackingBridge
             }
             Utils.xbIp = Utils.XboxIp(Utils.pcIp);
 
+            Console.WriteLine("Ethernet connection found!");
+
             Config.ReadConfig();
 
+            VR.InitializeVR();
+
             //  display ideal 360 ip settings
-            Console.WriteLine("Ethernet connection found!");
             UI.ShowIpSettings();
             Console.Clear();
 
