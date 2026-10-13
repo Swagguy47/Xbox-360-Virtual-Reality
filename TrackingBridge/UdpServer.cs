@@ -79,7 +79,7 @@ namespace TrackingBridge
             }
 
             if (heartbeatLifetime >= 750) {
-                Console.WriteLine("x360vr is not responding, restarting connection.");
+                Console.WriteLine("\nx360vr is not responding, restarting connection.");
                 ChangeState(Utils.ServerState.disconnected);
                 heartbeatLifetime = 0;
             }
